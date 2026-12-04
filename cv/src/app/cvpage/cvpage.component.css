@@ -1,69 +1,87 @@
 /* cvpage.component.css */
-
-/* styles.css */
-body {
-  margin: 0;
-  background-color: #F6F3F1;
-
-}
+/* Note : le fond de page (body) se règle dans styles.css, pas ici :
+   un composant Angular ne peut pas styler <body> avec l'encapsulation par défaut. */
 
 :host {
+  --cv-bg: #F6F3F1;
+  --cv-text: #2d2d2d;
+  --cv-muted: #5f5f5f;
+  --cv-accent: #2980b9;
+  --cv-accent-soft: rgba(41, 128, 185, 0.10);
   display: block;
+  background: var(--cv-bg);
 }
 
-/* Base */
+/* ===== Base ===== */
 .cv {
-  max-width: 800px;
+  max-width: 820px;
   margin: 0 auto;
-  padding: 1.5rem;
-  font-family: Arial, sans-serif;
-  color: #2d2d2d;
+  padding: 2rem 1.5rem 3rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--cv-text);
   line-height: 1.6;
-  background: #F6F3F1
 }
 
 .cv a {
-  color: #2980b9;
+  color: var(--cv-accent);
   text-decoration: none;
 }
 
-.cv a:hover {
+.cv a:hover,
+.cv a:focus-visible {
   text-decoration: underline;
 }
 
-/* En-tête */
+/* ===== En-tête ===== */
 .cv-header {
   text-align: center;
   margin-bottom: 3rem;
-  position: relative;
 }
 
-/* Photo */
 .photo-container {
   position: relative;
-  display: block;
-  margin: 0 auto;
+  margin: 0 auto 2rem;
   width: fit-content;
 }
 
 .cv-photo {
+  display: block;
   width: 150px;
   height: 150px;
   object-fit: cover;
   border-radius: 50%;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  margin: 0 auto 1rem;
 }
 
-/* Bouton vCard */
+.cv-name {
+  font-size: 2.5rem;
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.01em;
+}
+
+.cv-title {
+  font-size: 1.15rem;
+  margin: 0 0 0.25rem;
+}
+
+.cv-affiliation {
+  color: var(--cv-muted);
+  margin: 0 0 0.75rem;
+}
+
+.cv-contact {
+  margin: 0;
+}
+
+/* ===== Bouton vCard ===== */
 .download-btn {
   position: absolute;
-  bottom: -20px;
+  bottom: -18px;
   left: 50%;
   transform: translateX(-50%);
-  padding: 0.5em 2em;
+  padding: 0.5em 1.5em;
   background: rgba(41, 128, 185, 0.95);
-  color: #F6F3F1;
+  color: var(--cv-bg);
   border: none;
   border-radius: 4px;
   cursor: pointer;
@@ -89,55 +107,121 @@ body {
   opacity: 1;
 }
 
-/* ===== Sections ===== */
-.cv-section {
-  margin-bottom: 2rem;
-  padding-left: 1rem;
-  border-left: 4px solid #2980b9;
+/* Sur mobile / tactile (pas de survol), le bouton reste visible */
+@media (hover: none) {
+  .download-btn {
+    opacity: 1;
+  }
 }
 
-/* Titres des sections à droite */
+/* ===== Sections ===== */
+.cv-section {
+  margin-bottom: 2.5rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--cv-accent);
+}
+
 .cv-section h2 {
   font-size: 1.75rem;
-  color: #2980b9;
-  margin-bottom: 0.5rem;
+  color: var(--cv-accent);
+  margin: 0 0 0.75rem;
   text-align: right;
 }
 
-/* Contenu des sections à gauche */
-.cv-section p,
-.cv-item,
-.cv-item h3,
-.cv-item time {
-  text-align: left;
-}
-
-/* Paragraphes justifiés */
 .cv-section p {
   text-align: justify;
+  margin: 0 0 0.5rem;
 }
 
-/* Élément d’article */
+/* ===== Éléments ===== */
 .cv-item {
   margin-bottom: 1.5rem;
 }
 
-.cv-item h3 {
+.cv-item h3,
+.cv-projects-list h3 {
   font-size: 1.1rem;
-  margin-bottom: 0.25rem;
+  margin: 0 0 0.2rem;
 }
 
-.cv-item time {
-  display: block;
+.cv-meta {
   font-style: italic;
-  color: #555;
+  color: var(--cv-muted);
+}
+
+.cv-section p.cv-meta {
+  text-align: left;
+}
+
+.cv-thesis {
+  font-style: italic;
+  padding: 0.5rem 0.75rem;
+  background: var(--cv-accent-soft);
+  border-radius: 4px;
+}
+
+.cv-section p.cv-supervision {
+  color: var(--cv-muted);
+  font-size: 0.95rem;
+  text-align: left;
+}
+
+/* Listes (enseignement) */
+.cv-list {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.cv-list li {
   margin-bottom: 0.5rem;
 }
 
-/* Responsive */
+/* Projets */
+.cv-projects-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cv-projects-list li {
+  margin-bottom: 1.25rem;
+}
+
+/* Compétences */
+.cv-skills {
+  margin: 0;
+}
+
+.cv-skills dt {
+  font-weight: bold;
+  margin-top: 0.75rem;
+}
+
+.cv-skills dt:first-child {
+  margin-top: 0;
+}
+
+.cv-skills dd {
+  margin: 0.35rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag {
+  display: inline-block;
+  padding: 0.15em 0.7em;
+  font-size: 0.85rem;
+  color: var(--cv-accent);
+  background: var(--cv-accent-soft);
+  border: 1px solid rgba(41, 128, 185, 0.3);
+  border-radius: 999px;
+}
+
+/* ===== Responsive ===== */
 @media (max-width: 600px) {
   .cv {
-    padding: 1rem;
+    padding: 1.25rem 1rem 2rem;
   }
 
   .cv-name {
@@ -149,12 +233,16 @@ body {
   }
 
   .cv-section h2 {
-    font-size: 1.25rem;
+    font-size: 1.3rem;
+    text-align: left;
+  }
+
+  .cv-section p {
     text-align: left;
   }
 }
 
-/* Accessibilité */
+/* ===== Accessibilité ===== */
 @media (prefers-reduced-motion: reduce) {
   .download-btn {
     transition: none;
